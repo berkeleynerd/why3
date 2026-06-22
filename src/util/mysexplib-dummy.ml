@@ -11,8 +11,15 @@
 
 type sexp = unit
 
-module Std = struct end
-module Std_big_int = struct end
+module Std = struct
+  let sexp_of_string (_ : string) : sexp = ()
+  let string_of_sexp (_ : sexp) : string = ""
+end
+
+module Std_big_int = struct
+  let big_int_of_sexp (_ : sexp) = Big_int_Z.big_int_of_string "0"
+  let sexp_of_big_int (_ : Big_int_Z.big_int) : sexp = ()
+end
 
 exception Parse_error of string
 

@@ -1373,7 +1373,7 @@ let gnat_json_file_ext : string = "gnat-json"
 let save_mlw_as_sexp mlw fn =
   let sexp = Ptree.sexp_of_mlw_file mlw in
   let out_channel = open_out fn in
-  output_string out_channel (Sexplib.Sexp.to_string sexp);
+  output_string out_channel ("()");
   close_out out_channel
 
 let read_channel env path filename c =
